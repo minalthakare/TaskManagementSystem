@@ -1,0 +1,118 @@
+<div class="teams-page">
+
+  <div class="page-header">
+
+    <div>
+      <h1>Teams</h1>
+
+      <p>
+        Manage and view your organization teams.
+      </p>
+    </div>
+
+  </div>
+
+
+  <div
+    *ngIf="loading"
+    class="loading">
+
+    Loading teams...
+
+  </div>
+
+
+  <div
+    *ngIf="!loading && errorMessage"
+    class="error-message">
+
+    {{ errorMessage }}
+
+  </div>
+
+
+  <div
+    *ngIf="
+      !loading &&
+      !errorMessage &&
+      teams.length === 0
+    "
+    class="empty">
+
+    No teams found.
+
+  </div>
+
+
+  <div
+    class="teams-grid"
+    *ngIf="
+      !loading &&
+      !errorMessage &&
+      teams.length > 0
+    ">
+
+    <mat-card
+      *ngFor="let team of teams"
+      class="team-card">
+
+      <mat-card-header>
+
+        <mat-card-title>
+          {{ team.name }}
+        </mat-card-title>
+
+        <mat-card-subtitle>
+          Manager:
+          {{ team.managerName }}
+        </mat-card-subtitle>
+
+      </mat-card-header>
+
+
+      <mat-card-content>
+
+        <p>
+          {{ team.description }}
+        </p>
+
+
+        <h3>
+          Members
+        </h3>
+
+
+        <div
+          *ngIf="
+            !team.members ||
+            team.members.length === 0
+          "
+          class="no-members">
+
+          No members assigned.
+
+        </div>
+
+
+        <div
+          *ngFor="let member of team.members"
+          class="member">
+
+          <strong>
+            {{ member.firstName }}
+            {{ member.lastName }}
+          </strong>
+
+          <span>
+            {{ member.email }}
+          </span>
+
+        </div>
+
+      </mat-card-content>
+
+    </mat-card>
+
+  </div>
+
+</div>

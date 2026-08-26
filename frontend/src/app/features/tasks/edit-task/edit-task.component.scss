@@ -1,0 +1,97 @@
+.edit-task-page {
+  padding: 32px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  margin: 0 0 6px;
+}
+
+.page-header p {
+  margin: 0;
+  opacity: 0.7;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-row mat-form-field {
+  width: 100%;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+}
+
+.error-message {
+  padding: 14px;
+  margin-bottom: 20px;
+  border-radius: 4px;
+  background: #ffebee;
+  color: #b71c1c;
+}
+
+@media (max-width: 700px) {
+
+  .edit-task-page {
+    padding: 16px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.comments-card {
+  margin-top: 24px;
+}
+
+.comment {
+  padding: 16px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.comment:last-child {
+  border-bottom: none;
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.comment-header span {
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.comment p {
+  margin: 8px 0 0;
+}
+
+.empty-comments {
+  padding: 20px 0;
+  opacity: 0.7;
+}

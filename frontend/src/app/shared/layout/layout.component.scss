@@ -1,0 +1,35 @@
+.navbar {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: #3f51b5;
+  color: white;
+}
+
+.brand {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-links a,
+.nav-links button {
+  color: white;
+}
+
+.nav-links a.active {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.user-info {
+  margin-left: 16px;
+  margin-right: 8px;
+  font-weight: 500;
+}

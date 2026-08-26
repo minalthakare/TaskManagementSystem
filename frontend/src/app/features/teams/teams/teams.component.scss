@@ -1,0 +1,66 @@
+.teams-page {
+  padding: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  margin: 0 0 6px;
+}
+
+.page-header p {
+  margin: 0;
+  opacity: 0.7;
+}
+
+.teams-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(300px, 1fr));
+
+  gap: 20px;
+}
+
+.team-card {
+  height: 100%;
+}
+
+.team-card h3 {
+  margin-top: 24px;
+}
+
+.member {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.member:last-child {
+  border-bottom: none;
+}
+
+.member span {
+  font-size: 13px;
+  opacity: 0.7;
+  margin-top: 3px;
+}
+
+.loading,
+.empty {
+  padding: 40px;
+  text-align: center;
+}
+
+.error-message {
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.no-members {
+  opacity: 0.7;
+}

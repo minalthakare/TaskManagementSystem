@@ -1,0 +1,97 @@
+<div class="login-page">
+
+  <mat-card class="login-card">
+
+    <div class="login-header">
+
+      <h1>Task Management System</h1>
+
+      <p>Sign in to continue</p>
+
+    </div>
+
+    <div
+      class="error-message"
+      *ngIf="errorMessage">
+
+      {{ errorMessage }}
+
+    </div>
+
+    <form
+      [formGroup]="loginForm"
+      (ngSubmit)="onSubmit()">
+
+      <mat-form-field
+        appearance="outline"
+        class="full-width">
+
+        <mat-label>Email</mat-label>
+
+        <input
+          matInput
+          type="email"
+          formControlName="email"
+          placeholder="Enter email">
+
+        <mat-error
+          *ngIf="
+            loginForm.controls.email.hasError('required')
+          ">
+
+          Email is required
+
+        </mat-error>
+
+        <mat-error
+          *ngIf="
+            loginForm.controls.email.hasError('email')
+          ">
+
+          Enter a valid email
+
+        </mat-error>
+
+      </mat-form-field>
+
+
+      <mat-form-field
+        appearance="outline"
+        class="full-width">
+
+        <mat-label>Password</mat-label>
+
+        <input
+          matInput
+          type="password"
+          formControlName="password"
+          placeholder="Enter password">
+
+        <mat-error
+          *ngIf="
+            loginForm.controls.password.hasError('required')
+          ">
+
+          Password is required
+
+        </mat-error>
+
+      </mat-form-field>
+
+
+      <button
+        mat-raised-button
+        color="primary"
+        type="submit"
+        class="login-button"
+        [disabled]="loading">
+
+        {{ loading ? 'Signing in...' : 'Sign In' }}
+
+      </button>
+
+    </form>
+
+  </mat-card>
+
+</div>

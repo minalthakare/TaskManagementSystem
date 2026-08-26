@@ -1,0 +1,64 @@
+<nav class="navbar">
+
+  <div class="brand">
+    Task Management System
+  </div>
+
+  <div class="nav-links">
+
+    <a
+      mat-button
+      routerLink="/dashboard"
+      routerLinkActive="active">
+      Dashboard
+    </a>
+
+    <a
+      mat-button
+      routerLink="/tasks"
+      routerLinkActive="active">
+      Tasks
+    </a>
+
+    <!-- Admin + Manager -->
+    <a
+      mat-button
+      *ngIf="isAdmin || isManager"
+      routerLink="/teams"
+      routerLinkActive="active">
+      Teams
+    </a>
+
+    <!-- Admin only -->
+    <a
+      mat-button
+      *ngIf="isAdmin"
+      routerLink="/users"
+      routerLinkActive="active">
+      Users
+    </a>
+
+    <a
+      mat-button
+      routerLink="/notifications"
+      routerLinkActive="active">
+      Notifications
+    </a>
+
+    <span class="user-info">
+      {{ authService.getUser()?.firstName }}
+      {{ authService.getUser()?.lastName }}
+      ({{ role }})
+    </span>
+
+    <button
+      mat-button
+      (click)="logout()">
+      Logout
+    </button>
+
+  </div>
+
+</nav>
+
+<router-outlet></router-outlet>

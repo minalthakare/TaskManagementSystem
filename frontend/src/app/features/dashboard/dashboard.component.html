@@ -1,0 +1,438 @@
+<div class="dashboard-page">
+
+  <div class="dashboard-header">
+
+    <div>
+      <h1>Dashboard</h1>
+
+      <p>
+        Overview of your task management activity
+      </p>
+    </div>
+
+    <button
+      mat-raised-button
+      color="primary"
+      (click)="loadDashboard()">
+
+      Refresh
+
+    </button>
+
+  </div>
+
+
+  <div
+    class="error-message"
+    *ngIf="errorMessage">
+
+    {{ errorMessage }}
+
+  </div>
+
+
+  <div
+    class="loading"
+    *ngIf="loading">
+
+    Loading dashboard...
+
+  </div>
+
+
+  <ng-container *ngIf="dashboard && !loading">
+
+    <!-- Summary cards -->
+
+    <div class="summary-grid">
+
+      <mat-card class="filters-card">
+
+  <mat-card-header>
+
+    <mat-card-title>
+      Dashboard Filters
+    </mat-card-title>
+
+  </mat-card-header>
+
+  <mat-card-content>
+
+    <div class="filters">
+
+      <!-- STATUS -->
+
+      <mat-form-field appearance="outline">
+
+        <mat-label>Status</mat-label>
+
+        <mat-select
+          [(ngModel)]="selectedStatus">
+
+          <mat-option value="All">
+            All
+          </mat-option>
+
+          <mat-option value="To Do">
+            To Do
+          </mat-option>
+
+          <mat-option value="In Progress">
+            In Progress
+          </mat-option>
+
+          <mat-option value="Done">
+            Done
+          </mat-option>
+
+        </mat-select>
+
+      </mat-form-field>
+
+
+      <!-- PRIORITY -->
+
+      <mat-form-field appearance="outline">
+
+        <mat-label>Priority</mat-label>
+
+        <mat-select
+          [(ngModel)]="selectedPriority">
+
+          <mat-option value="All">
+            All
+          </mat-option>
+
+          <mat-option value="Low">
+            Low
+          </mat-option>
+
+          <mat-option value="Medium">
+            Medium
+          </mat-option>
+
+          <mat-option value="High">
+            High
+          </mat-option>
+
+        </mat-select>
+
+      </mat-form-field>
+
+
+      <!-- DEADLINE -->
+
+      <mat-form-field appearance="outline">
+
+        <mat-label>Deadline</mat-label>
+
+        <mat-select
+          [(ngModel)]="selectedDeadline">
+
+          <mat-option value="All">
+            All
+          </mat-option>
+
+          <mat-option value="overdue">
+            Overdue
+          </mat-option>
+
+          <mat-option value="upcoming">
+            Upcoming
+          </mat-option>
+
+        </mat-select>
+
+      </mat-form-field>
+
+
+      <div class="filter-buttons">
+
+        <button
+          mat-raised-button
+          color="primary"
+          (click)="applyFilters()">
+
+          Apply Filters
+
+        </button>
+
+        <button
+          mat-stroked-button
+          (click)="clearFilters()">
+
+          Clear
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </mat-card-content>
+
+</mat-card>
+
+      <mat-card class="summary-card">
+
+        <div class="card-label">
+          Total Tasks
+        </div>
+
+        <div class="card-value">
+          {{ dashboard.totalTasks }}
+        </div>
+
+      </mat-card>
+
+
+      <mat-card class="summary-card">
+
+        <div class="card-label">
+          To Do
+        </div>
+
+        <div class="card-value">
+          {{ dashboard.toDo }}
+        </div>
+
+      </mat-card>
+
+
+      <mat-card class="summary-card">
+
+        <div class="card-label">
+          In Progress
+        </div>
+
+        <div class="card-value">
+          {{ dashboard.inProgress }}
+        </div>
+
+      </mat-card>
+
+
+      <mat-card class="summary-card">
+
+        <div class="card-label">
+          Done
+        </div>
+
+        <div class="card-value">
+          {{ dashboard.done }}
+        </div>
+
+      </mat-card>
+
+    </div>
+
+
+    <!-- Deadline cards -->
+
+    <div class="summary-grid deadline-grid">
+
+      <mat-card class="summary-card">
+
+        <div class="card-label">
+          Overdue
+        </div>
+
+        <div class="card-value">
+          {{ dashboard.overdueTasks }}
+        </div>
+
+      </mat-card>
+
+
+      <mat-card class="summary-card">
+
+        <div class="card-label">
+          Upcoming 7 Days
+        </div>
+
+        <div class="card-value">
+          {{ dashboard.upcomingTasks }}
+        </div>
+
+      </mat-card>
+
+    </div>
+
+
+    <!-- Status -->
+
+    <div class="section-grid">
+
+      <mat-card>
+
+        <mat-card-header>
+
+          <mat-card-title>
+            Task Status
+          </mat-card-title>
+
+        </mat-card-header>
+
+
+        <mat-card-content>
+
+          <div
+            class="status-row"
+            *ngFor="
+              let item
+              of dashboard.statusSummary
+            ">
+
+            <span>
+              {{ item.status }}
+            </span>
+
+            <strong>
+              {{ item.count }}
+            </strong>
+
+          </div>
+
+        </mat-card-content>
+
+      </mat-card>
+
+
+      <!-- Priority -->
+
+      <mat-card>
+
+        <mat-card-header>
+
+          <mat-card-title>
+            Priority
+          </mat-card-title>
+
+        </mat-card-header>
+
+
+        <mat-card-content>
+
+          <div
+            class="status-row"
+            *ngFor="
+              let item
+              of dashboard.prioritySummary
+            ">
+
+            <span>
+              {{ item.priority }}
+            </span>
+
+            <strong>
+              {{ item.count }}
+            </strong>
+
+          </div>
+
+        </mat-card-content>
+
+      </mat-card>
+
+    </div>
+
+
+    <!-- User task summary -->
+
+    <mat-card class="user-summary-card">
+
+      <mat-card-header>
+
+        <mat-card-title>
+          Task Status Per User
+        </mat-card-title>
+
+      </mat-card-header>
+
+
+      <mat-card-content>
+
+        <div class="table-container">
+
+          <table>
+
+            <thead>
+
+              <tr>
+
+                <th>User</th>
+
+                <th>To Do</th>
+
+                <th>In Progress</th>
+
+                <th>Done</th>
+
+                <th>Total</th>
+
+              </tr>
+
+            </thead>
+
+
+            <tbody>
+
+              <tr
+                *ngFor="
+                  let user
+                  of dashboard.userStatusSummary
+                ">
+
+                <td>
+                  {{ user.userName }}
+                </td>
+
+                <td>
+                  {{ user.toDo }}
+                </td>
+
+                <td>
+                  {{ user.inProgress }}
+                </td>
+
+                <td>
+                  {{ user.done }}
+                </td>
+
+                <td>
+                  <strong>
+                    {{ user.total }}
+                  </strong>
+                </td>
+
+              </tr>
+
+
+              <tr
+                *ngIf="
+                  dashboard.userStatusSummary.length === 0
+                ">
+
+                <td
+                  colspan="5"
+                  class="empty">
+
+                  No task data available.
+
+                </td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </mat-card-content>
+
+    </mat-card>
+
+  </ng-container>
+
+</div>

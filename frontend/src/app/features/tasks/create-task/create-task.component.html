@@ -1,0 +1,250 @@
+<div class="create-task-page">
+
+  <div class="page-header">
+
+    <div>
+
+      <h1>Create Task</h1>
+
+      <p>
+        Create and assign a new task
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <mat-card>
+
+    <mat-card-content>
+
+      <div
+        class="error-message"
+        *ngIf="errorMessage">
+
+        {{ errorMessage }}
+
+      </div>
+
+
+      <form
+        [formGroup]="taskForm"
+        (ngSubmit)="onSubmit()">
+
+
+        <!-- Title -->
+
+        <mat-form-field
+          appearance="outline"
+          class="full-width">
+
+          <mat-label>
+            Task Title
+          </mat-label>
+
+          <input
+            matInput
+            formControlName="title"
+            placeholder="Enter task title">
+
+          <mat-error
+            *ngIf="
+              taskForm.controls.title.hasError('required')
+            ">
+
+            Task title is required.
+
+          </mat-error>
+
+        </mat-form-field>
+
+
+        <!-- Description -->
+
+        <mat-form-field
+          appearance="outline"
+          class="full-width">
+
+          <mat-label>
+            Description
+          </mat-label>
+
+          <textarea
+            matInput
+            rows="5"
+            formControlName="description"
+            placeholder="Describe the task">
+          </textarea>
+
+          <mat-error
+            *ngIf="
+              taskForm.controls.description.hasError('required')
+            ">
+
+            Description is required.
+
+          </mat-error>
+
+        </mat-form-field>
+
+
+        <div class="form-row">
+
+
+          <!-- Priority -->
+
+          <mat-form-field
+            appearance="outline">
+
+            <mat-label>
+              Priority
+            </mat-label>
+
+            <mat-select
+              formControlName="priority">
+
+              <mat-option value="Low">
+                Low
+              </mat-option>
+
+              <mat-option value="Medium">
+                Medium
+              </mat-option>
+
+              <mat-option value="High">
+                High
+              </mat-option>
+
+            </mat-select>
+
+          </mat-form-field>
+
+
+          <!-- Due Date -->
+
+          <mat-form-field
+            appearance="outline">
+
+            <mat-label>
+              Due Date
+            </mat-label>
+
+            <input
+              matInput
+              type="date"
+              formControlName="dueDate">
+
+          </mat-form-field>
+
+        </div>
+
+
+        <!-- Assigned User -->
+
+        <mat-form-field
+          appearance="outline"
+          class="full-width">
+
+          <mat-label>
+            Assign To
+          </mat-label>
+
+          <mat-select
+            formControlName="assignedToId">
+
+            <mat-option
+              *ngFor="let user of users"
+              [value]="user.id">
+
+              {{ user.firstName }}
+              {{ user.lastName }}
+
+              -
+              {{ user.role }}
+
+            </mat-option>
+
+          </mat-select>
+
+          <mat-error
+            *ngIf="
+              taskForm.controls.assignedToId.hasError('required')
+            ">
+
+            Please select a user.
+
+          </mat-error>
+
+        </mat-form-field>
+
+
+        <!-- Team -->
+<mat-form-field
+  appearance="outline"
+  class="full-width">
+
+  <mat-label>
+    Team
+  </mat-label>
+
+  <mat-select
+    formControlName="teamId">
+
+    <mat-option
+      *ngFor="let team of teams"
+      [value]="team.id">
+
+      {{ team.name }}
+
+    </mat-option>
+
+  </mat-select>
+
+  <mat-error
+    *ngIf="
+      taskForm.controls.teamId.hasError('required')
+    ">
+
+    Please select a team.
+
+  </mat-error>
+
+</mat-form-field>
+
+        <!-- Buttons -->
+
+        <div class="actions">
+
+          <button
+            type="button"
+            mat-stroked-button
+            (click)="cancel()">
+
+            Cancel
+
+          </button>
+
+
+          <button
+            type="submit"
+            mat-raised-button
+            color="primary"
+            [disabled]="loading">
+
+            {{ loading
+              ? 'Creating...'
+              : 'Create Task'
+            }}
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </mat-card-content>
+
+  </mat-card>
+
+</div>

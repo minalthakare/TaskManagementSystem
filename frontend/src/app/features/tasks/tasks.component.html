@@ -1,0 +1,152 @@
+<div class="tasks-page">
+
+  <div class="page-header">
+
+    <div>
+      <h1>Tasks</h1>
+
+      <p>
+        Manage and track your assigned tasks
+      </p>
+    </div>
+
+<button
+  *ngIf="isAdmin || isManager"
+  mat-raised-button
+  color="primary"
+  routerLink="/tasks/create">
+
+  Create Task
+
+</button>
+
+  </div>
+
+
+  <div
+    class="error-message"
+    *ngIf="errorMessage">
+
+    {{ errorMessage }}
+
+  </div>
+
+
+  <div
+    class="loading"
+    *ngIf="loading">
+
+    Loading tasks...
+
+  </div>
+
+
+  <mat-card *ngIf="!loading">
+
+    <div class="table-container">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>Title</th>
+
+            <th>Assigned To</th>
+
+            <th>Status</th>
+
+            <th>Priority</th>
+
+            <th>Due Date</th>
+
+            <th>Actions</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr
+            *ngFor="let task of tasks">
+
+            <td>
+
+              <strong>
+                {{ task.title }}
+              </strong>
+
+              <div class="description">
+                {{ task.description }}
+              </div>
+
+            </td>
+
+            <td>
+              {{ task.assignedToName }}
+            </td>
+
+            <td>
+
+              <span class="status">
+                {{ task.status }}
+              </span>
+
+            </td>
+
+            <td>
+              {{ task.priority }}
+            </td>
+
+            <td>
+              {{ task.dueDate | date:'dd MMM yyyy' }}
+            </td>
+
+           <td>
+
+  <button
+    mat-button
+    color="primary"
+    [routerLink]="['/tasks/edit', task.id]">
+
+    Edit
+
+  </button>
+
+  <button
+    mat-button
+    color="warn"
+    (click)="deleteTask(task.id)">
+
+    Delete
+
+  </button>
+
+</td>
+
+          </tr>
+
+
+          <tr *ngIf="tasks.length === 0">
+
+            <td
+              colspan="6"
+              class="empty">
+
+              No tasks found.
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </mat-card>
+
+</div>

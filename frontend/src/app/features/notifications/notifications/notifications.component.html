@@ -1,0 +1,97 @@
+<div class="notifications-page">
+
+  <div class="page-header">
+
+    <div>
+      <h1>Notifications</h1>
+
+      <p>
+        Stay updated with important task activity.
+      </p>
+    </div>
+
+    <button
+      mat-stroked-button
+      color="primary"
+      (click)="loadNotifications()">
+
+      Refresh
+
+    </button>
+
+  </div>
+
+
+  <div
+    *ngIf="loading"
+    class="loading">
+
+    Loading notifications...
+
+  </div>
+
+
+  <div
+    *ngIf="!loading && errorMessage"
+    class="error-message">
+
+    {{ errorMessage }}
+
+  </div>
+
+
+  <div
+    *ngIf="
+      !loading &&
+      !errorMessage &&
+      notifications.length === 0
+    "
+    class="empty">
+
+    You don't have any notifications.
+
+  </div>
+
+
+  <mat-card
+    *ngFor="let notification of notifications"
+    class="notification-card"
+    [class.unread]="!notification.isRead"
+    (click)="markAsRead(notification)">
+
+    <mat-card-content>
+
+      <div class="notification-content">
+
+        <div>
+
+          <strong
+            *ngIf="!notification.isRead">
+
+            New
+
+          </strong>
+
+          <p>
+            {{ notification.message }}
+          </p>
+
+          <small>
+            {{ notification.createdAt
+              | date:'dd MMM yyyy, h:mm a' }}
+          </small>
+
+        </div>
+
+        <span
+          *ngIf="!notification.isRead"
+          class="unread-dot">
+        </span>
+
+      </div>
+
+    </mat-card-content>
+
+  </mat-card>
+
+</div>

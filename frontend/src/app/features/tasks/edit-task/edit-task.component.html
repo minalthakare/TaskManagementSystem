@@ -1,0 +1,331 @@
+<div class="edit-task-page">
+
+  <div class="page-header">
+
+    <div>
+      <h1>Edit Task</h1>
+
+      <p>
+        Update task details and status
+      </p>
+    </div>
+
+  </div>
+
+
+  <div
+    class="loading"
+    *ngIf="loading">
+
+    Loading task...
+
+  </div>
+
+
+  <mat-card *ngIf="!loading">
+
+    <mat-card-content>
+
+      <div
+        class="error-message"
+        *ngIf="errorMessage">
+
+        {{ errorMessage }}
+
+      </div>
+
+
+      <form
+        [formGroup]="taskForm"
+        (ngSubmit)="onSubmit()">
+
+
+        <mat-form-field
+          appearance="outline"
+          class="full-width">
+
+          <mat-label>
+            Task Title
+          </mat-label>
+
+          <input
+            matInput
+            formControlName="title">
+
+          <mat-error
+            *ngIf="
+              taskForm.controls.title.hasError('required')
+            ">
+
+            Task title is required.
+
+          </mat-error>
+
+        </mat-form-field>
+
+
+        <mat-form-field
+          appearance="outline"
+          class="full-width">
+
+          <mat-label>
+            Description
+          </mat-label>
+
+          <textarea
+            matInput
+            rows="5"
+            formControlName="description">
+          </textarea>
+
+        </mat-form-field>
+
+
+        <div class="form-row">
+
+          <mat-form-field appearance="outline">
+
+            <mat-label>
+              Status
+            </mat-label>
+
+            <mat-select
+              formControlName="status">
+
+              <mat-option value="To Do">
+                To Do
+              </mat-option>
+
+              <mat-option value="In Progress">
+                In Progress
+              </mat-option>
+
+              <mat-option value="Done">
+                Done
+              </mat-option>
+
+            </mat-select>
+
+          </mat-form-field>
+
+
+          <mat-form-field appearance="outline">
+
+            <mat-label>
+              Priority
+            </mat-label>
+
+            <mat-select
+              formControlName="priority">
+
+              <mat-option value="Low">
+                Low
+              </mat-option>
+
+              <mat-option value="Medium">
+                Medium
+              </mat-option>
+
+              <mat-option value="High">
+                High
+              </mat-option>
+
+            </mat-select>
+
+          </mat-form-field>
+
+        </div>
+
+
+        <div class="form-row">
+
+          <mat-form-field appearance="outline">
+
+            <mat-label>
+              Due Date
+            </mat-label>
+
+            <input
+              matInput
+              type="date"
+              formControlName="dueDate">
+
+          </mat-form-field>
+
+
+          <mat-form-field appearance="outline">
+
+            <mat-label>
+              Assign To
+            </mat-label>
+
+            <mat-select
+              formControlName="assignedToId">
+
+              <mat-option
+                *ngFor="let user of users"
+                [value]="user.id">
+
+                {{ user.firstName }}
+                {{ user.lastName }}
+
+              </mat-option>
+
+            </mat-select>
+
+          </mat-form-field>
+
+        </div>
+
+
+        <mat-form-field
+          appearance="outline"
+          class="full-width">
+
+          <mat-label>
+            Team
+          </mat-label>
+
+          <mat-select
+            formControlName="teamId">
+
+            <mat-option
+              *ngFor="let team of teams"
+              [value]="team.id">
+
+              {{ team.name }}
+
+            </mat-option>
+
+          </mat-select>
+
+        </mat-form-field>
+
+
+        <div class="actions">
+
+          <button
+            type="button"
+            mat-stroked-button
+            (click)="cancel()">
+
+            Cancel
+
+          </button>
+
+          <button
+            type="submit"
+            mat-raised-button
+            color="primary"
+            [disabled]="saving">
+
+            {{ saving
+              ? 'Saving...'
+              : 'Save Changes'
+            }}
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </mat-card-content>
+
+  </mat-card>
+
+  <mat-card class="comments-card">
+
+  <mat-card-header>
+
+    <mat-card-title>
+      Comments
+    </mat-card-title>
+
+  </mat-card-header>
+
+  <mat-card-content>
+
+    <div
+      *ngIf="loadingComments"
+      class="loading">
+
+      Loading comments...
+
+    </div>
+
+
+    <div
+      *ngIf="
+        !loadingComments &&
+        comments.length === 0
+      "
+      class="empty-comments">
+
+      No comments yet.
+
+    </div>
+
+
+    <div
+      *ngFor="let comment of comments"
+      class="comment">
+
+      <div class="comment-header">
+
+        <strong>
+          {{ comment.userName }}
+        </strong>
+
+        <span>
+          {{ comment.createdAt | date:'dd MMM yyyy, h:mm a' }}
+        </span>
+
+      </div>
+
+      <p>
+        {{ comment.content }}
+      </p>
+
+    </div>
+
+
+    <mat-form-field
+      appearance="outline"
+      class="full-width">
+
+      <mat-label>
+        Add a comment
+      </mat-label>
+
+      <textarea
+        matInput
+        rows="3"
+        [(ngModel)]="commentText"
+        placeholder="Write your comment...">
+      </textarea>
+
+    </mat-form-field>
+
+
+    <button
+      mat-raised-button
+      color="primary"
+      [disabled]="
+        addingComment ||
+        !commentText.trim()
+      "
+      (click)="addComment()">
+
+      {{ addingComment
+        ? 'Adding...'
+        : 'Add Comment'
+      }}
+
+    </button>
+
+  </mat-card-content>
+
+</mat-card>
+
+</div>
